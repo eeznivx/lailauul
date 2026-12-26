@@ -8,7 +8,7 @@ export function Footer() {
         <div>
           <div className="socials">
             {siteConfig.social.map((item) => (
-              <a key={item.label} href={item.href}>
+              <a key={item.label} href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
                 {item.label}
               </a>
             ))}

@@ -48,17 +48,17 @@ export function Header() {
     window.scrollTo(0, 0)
     const post = siteConfig.blogPosts.find((entry) => pathname === `/${entry.slug}`)
     const work = siteConfig.portfolio.find((entry) => pathname.endsWith(`/${entry.slug}`))
-    if (pathname === '/') document.title = 'Selena Makeup Artist'
-    else if (post) document.title = `${post.title} – Selena Makeup Artist`
+    if (pathname === '/') document.title = siteConfig.siteTitle
+    else if (post) document.title = `${post.title} – ${siteConfig.name}`
     else if (work && (pathname.startsWith('/rt-portfolios/') || pathname.startsWith('/works/'))) {
-      document.title = `${work.title} – Selena Makeup Artist`
-    } else if (pathname.startsWith('/about-me')) document.title = 'About Me – Selena Makeup Artist'
-    else if (pathname.startsWith('/what-i-do')) document.title = 'What I Do – Selena Makeup Artist'
-    else if (pathname.startsWith('/my-works') || pathname.startsWith('/works')) document.title = 'Works – Selena Makeup Artist'
-    else if (pathname.startsWith('/my-blog')) document.title = 'My Blog – Selena Makeup Artist'
-    else if (pathname.startsWith('/blog-list') || pathname === '/blog') document.title = 'Blog List – Selena Makeup Artist'
-    else if (pathname.startsWith('/hire-me')) document.title = 'Hire Me – Selena Makeup Artist'
-    else document.title = 'Selena Makeup Artist'
+      document.title = `${work.title} – ${siteConfig.name}`
+    } else if (pathname.startsWith('/about-me')) document.title = `About Me – ${siteConfig.name}`
+    else if (pathname.startsWith('/what-i-do')) document.title = `What I Do – ${siteConfig.name}`
+    else if (pathname.startsWith('/my-works') || pathname.startsWith('/works')) document.title = `Works – ${siteConfig.name}`
+    else if (pathname.startsWith('/my-blog')) document.title = `My Blog – ${siteConfig.name}`
+    else if (pathname.startsWith('/blog-list') || pathname === '/blog') document.title = `Blog List – ${siteConfig.name}`
+    else if (pathname.startsWith('/hire-me')) document.title = `Hire Me – ${siteConfig.name}`
+    else document.title = siteConfig.siteTitle
   }, [pathname])
 
   useEffect(() => {

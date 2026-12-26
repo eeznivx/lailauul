@@ -1,9 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import { siteConfig } from '../data/siteConfig'
+import { siteConfig, type StatItem } from '../data/siteConfig'
 
-function Counter({ value }: { value: number }) {
+function formatStat(value: number, decimals = 0) {
+  return value.toLocaleString('id-ID', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  })
+}
+
+function Counter({ stat }: { stat: StatItem }) {
   const ref = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(0)
+  const decimals = 'decimals' in stat ? stat.decimals ?? 0 : 0
+  const suffix = 'suffix' in stat ? stat.suffix ?? '' : ''
 
   useEffect(() => {
     const el = ref.current
@@ -17,7 +26,7 @@ function Counter({ value }: { value: number }) {
       const tick = (now: number) => {
         const t = Math.min(1, (now - start) / duration)
         const eased = 1 - Math.pow(1 - t, 3)
-        setShown(Math.round(value * eased))
+        setShown(stat.value * eased)
         if (t < 1) frame = requestAnimationFrame(tick)
       }
       frame = requestAnimationFrame(tick)
@@ -27,11 +36,12 @@ function Counter({ value }: { value: number }) {
       io.disconnect()
       cancelAnimationFrame(frame)
     }
-  }, [value])
+  }, [stat.value])
 
   return (
     <div ref={ref} className="stat-value">
-      {shown}
+      {formatStat(shown, decimals)}
+      {suffix}
     </div>
   )
 }
@@ -41,7 +51,7 @@ export function Stats() {
     <div className="stats wrap">
       {siteConfig.stats.map((stat) => (
         <div className="stat" key={stat.label}>
-          <Counter value={stat.value} />
+          <Counter stat={stat} />
           <div className="stat-label">{stat.label}</div>
         </div>
       ))}

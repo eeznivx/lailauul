@@ -27,9 +27,7 @@ function Skills() {
     <div className="skill-row" key={skill.name}>
       <div className="skill-name">{skill.name}</div>
       <div className="skill-track">
-        <div className="skill-fill" style={{ width: on ? `${skill.value}%` : '0%' }}>
-          <div className="skill-tip">{skill.value}%</div>
-        </div>
+        <div className="skill-fill" style={{ width: on ? '100%' : '0%' }} />
       </div>
     </div>
   )
@@ -47,10 +45,10 @@ function Skills() {
   )
 }
 
-function Testimonials() {
+function Highlights() {
   const [page, setPage] = useState(0)
   const [perPage, setPerPage] = useState(() => (typeof window !== 'undefined' && window.innerWidth <= 767 ? 1 : 3))
-  const pages = Math.ceil(siteConfig.testimonials.length / perPage)
+  const pages = Math.ceil(siteConfig.highlights.length / perPage)
 
   useEffect(() => {
     const media = window.matchMedia('(max-width: 767px)')
@@ -62,12 +60,12 @@ function Testimonials() {
     media.addEventListener('change', sync)
     return () => media.removeEventListener('change', sync)
   }, [])
-  const visible = siteConfig.testimonials.slice(page * perPage, page * perPage + perPage)
+  const visible = siteConfig.highlights.slice(page * perPage, page * perPage + perPage)
 
   return (
     <div className="quotes wrap">
       <div className="kicker">
-        <i /> What They Says
+        <i /> Brand Highlights
       </div>
       <div>
         <div className="quote-grid">
@@ -77,17 +75,17 @@ function Testimonials() {
               <span className="quote-mark">”</span>
               <h3>{item.name}</h3>
               <div className="role">{item.role}</div>
-              <p>{siteConfig.testimonialQuote}</p>
+              <p>{item.text}</p>
             </article>
           ))}
         </div>
         <div className="dots">
-          {Array.from({ length: 5 }).map((_, i) => (
+          {Array.from({ length: pages }).map((_, i) => (
             <button
               key={i}
               className={i === page ? 'on' : ''}
-              aria-label={`Testimonials page ${i + 1}`}
-              onClick={() => setPage(i % pages)}
+              aria-label={`Highlights page ${i + 1}`}
+              onClick={() => setPage(i)}
             />
           ))}
         </div>
@@ -128,7 +126,7 @@ export function About() {
         </div>
         <div className="timeline-grid">
           {siteConfig.experiences.map((item) => (
-            <article className="timeline-item" key={item.title}>
+            <article className="timeline-item" key={`${item.title}-${item.place}`}>
               <div className="when">{item.period}</div>
               <h3>{item.title}</h3>
               <p>{item.place}</p>
@@ -152,7 +150,7 @@ export function About() {
         </div>
       </div>
 
-      <Testimonials />
+      <Highlights />
       <div className="about-stats">
         <Stats />
       </div>

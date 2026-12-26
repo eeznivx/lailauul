@@ -21,7 +21,7 @@ export function Home() {
               <i /> {siteConfig.availability}
             </div>
             <h2 className="hero-heading">
-              <em>{siteConfig.locationLine.accent[0]}</em> and <em>{siteConfig.locationLine.accent[1]}</em>
+              <em>{siteConfig.locationLine.accent[0]}</em> <em>{siteConfig.locationLine.accent[1]}</em>
               <br />
               {siteConfig.locationLine.rest}
             </h2>
@@ -31,7 +31,7 @@ export function Home() {
             </Link>
           </Reveal>
           <Reveal className="hero-photo">
-            <img src={siteConfig.portrait} alt={`${siteConfig.name}, makeup artist`} />
+            <img src={siteConfig.portrait} alt={siteConfig.portraitAlt} />
           </Reveal>
         </div>
         <Stats />
@@ -57,7 +57,7 @@ export function Home() {
           </Reveal>
 
           <Reveal className="services-block">
-            <ParallaxPhoto src={siteConfig.serviceImage} alt="Makeup application" label="What I Do" />
+            <ParallaxPhoto src={siteConfig.serviceImage} alt="Konten beauty Aulia Laela" label="What I Do" />
             <div className="service-grid">
               {siteConfig.services.map((service) => (
                 <article className="service-item" key={service.title}>
@@ -95,7 +95,7 @@ export function Home() {
       <section className="section blog-section">
         <div className="wrap blog-home">
           <div className="kicker">
-            <i /> From the Blog
+            <i /> From the Journal
           </div>
           <div className="blog-mini-grid">
             {siteConfig.blogPosts.slice(0, siteConfig.homeBlogCount).map((post) => (

@@ -4,7 +4,6 @@ import { siteConfig } from '../data/siteConfig'
 export function WorkDetail() {
   const { slug } = useParams()
   const item = siteConfig.portfolio.find((entry) => entry.slug === slug)
-  const detail = siteConfig.projectDetail
 
   if (!item) {
     return (
@@ -27,12 +26,12 @@ export function WorkDetail() {
             </div>
             <div>
               <h2>Overview</h2>
-              <p>{detail.overview}</p>
+              <p>{item.overview}</p>
             </div>
             <div>
-              <h2>Objectives</h2>
+              <h2>Highlights</h2>
               <ul className="objectives">
-                {detail.objectives.map((objective) => (
+                {item.objectives.map((objective) => (
                   <li key={objective.label}>
                     ✓ <strong>{objective.label}:</strong> {objective.text}
                   </li>
@@ -41,25 +40,37 @@ export function WorkDetail() {
             </div>
           </div>
           <div className="facts">
-            <div>
-              <span>Category</span>
-              {detail.category}
-            </div>
-            <div>
-              <span>Awards</span>
-              {detail.awards}
-            </div>
-            <div>
-              <span>Client</span>
-              {detail.client}
-            </div>
-            <div>
-              <span>Year</span>
-              {detail.year}
-            </div>
+            {item.facts.map((fact) => (
+              <div key={fact.label}>
+                <span>{fact.label}</span>
+                {fact.value}
+              </div>
+            ))}
           </div>
+          {'showBrands' in item && item.showBrands && (
+            <div className="brand-grid">
+              {siteConfig.brands.map((brand) => (
+                <figure className="brand-card" key={brand.name}>
+                  <img src={brand.image} alt={brand.name} />
+                  <figcaption>{brand.name}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+          {'videos' in item && item.videos && (
+            <div className="video-grid">
+              {item.videos.map((video) => (
+                <figure className="video-card" key={video.src}>
+                  <video controls playsInline preload="metadata" poster={video.poster}>
+                    <source src={video.src} type="video/mp4" />
+                  </video>
+                  <figcaption>{video.title}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
           <div className="gallery">
-            {detail.gallery.map((src) => (
+            {item.gallery.map((src) => (
               <img key={src} src={src} alt="" />
             ))}
           </div>
@@ -67,11 +78,11 @@ export function WorkDetail() {
       </section>
       <section className="client-says wrap">
         <div className="kicker">
-          <i /> Client Says
+          <i /> Notes
         </div>
         <div>
-          <blockquote>{siteConfig.testimonialQuote}</blockquote>
-          <cite>{detail.clientName}</cite>
+          <blockquote>{item.note}</blockquote>
+          <cite>{item.category}</cite>
         </div>
       </section>
     </>

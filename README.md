@@ -1,10 +1,10 @@
-# Selena Makeup Artist
+# Aulia Laela — Host Live Stream & Beauty Content Creator
 
-A responsive portfolio site modeled on the Selena makeup artist layout: cream background, editorial serif titles, services, portfolio, journal, and a hire form.
+Portfolio site for Aulia Laela (`@lailauul`). The layout keeps the original editorial cream aesthetic, while the copy, statistics, portfolio, and contact details come from her CV and rate card.
 
 ## Customize
 
-Edit `src/data/siteConfig.ts` to change the name, biography, statistics, services, portfolio, blog posts, testimonials, and contact copy. Replace images in `public/assets/images/` and update the paths in that same file.
+Edit `src/data/siteConfig.ts` to change the biography, statistics, services, portfolio, journal posts, terms, and contact links. Images live in `public/assets/`.
 
 ## Run
 

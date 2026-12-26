@@ -20,6 +20,11 @@ export function BlogPost() {
   }
 
   const related = siteConfig.blogPosts.filter((entry) => entry.slug !== post.slug).slice(0, 2)
+  const body = post.body ?? siteConfig.blogBody
+  const gallery = post.gallery ?? siteConfig.blogGallery
+  const quote = post.quote ?? siteConfig.blogQuote
+  const sectionTitle = post.sectionTitle ?? siteConfig.blogSectionTitle
+  const sectionBody = post.sectionBody ?? siteConfig.blogSectionBody
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -29,7 +34,7 @@ export function BlogPost() {
     if (!text.trim()) return
     setComments((prev) => [
       ...prev,
-      { name, date: new Date().toLocaleString(), text, avatar: siteConfig.author.image },
+      { name, date: new Date().toLocaleString('id-ID'), text, avatar: siteConfig.author.image },
     ])
     setSent(true)
     event.currentTarget.reset()
@@ -55,22 +60,22 @@ export function BlogPost() {
         <img src={post.image} alt="" />
       </section>
       <article className="post-body wrap">
-        <p className="dropcap">{siteConfig.blogBody[0]}</p>
-        {siteConfig.blogBody.slice(1, 3).map((paragraph, index) => (
+        <p className="dropcap">{body[0]}</p>
+        {body.slice(1, 3).map((paragraph, index) => (
           <p key={index}>{paragraph}</p>
         ))}
         <div className="post-quote">
           <div className="mark">”</div>
-          <p>{siteConfig.blogQuote}</p>
+          <p>{quote}</p>
         </div>
-        {siteConfig.blogBody[3] && <p>{siteConfig.blogBody[3]}</p>}
+        {body[3] && <p>{body[3]}</p>}
         <div className="post-gallery">
-          {siteConfig.blogGallery.map((src) => (
+          {gallery.map((src) => (
             <img key={src} src={src} alt="" />
           ))}
         </div>
-        <h2>{siteConfig.blogSectionTitle}</h2>
-        {siteConfig.blogSectionBody.map((paragraph, index) => (
+        <h2>{sectionTitle}</h2>
+        {sectionBody.map((paragraph, index) => (
           <p key={index}>{paragraph}</p>
         ))}
         <p>
@@ -89,9 +94,9 @@ export function BlogPost() {
           <h3>{siteConfig.author.name}</h3>
           <p>{siteConfig.author.bio}</p>
           <div className="author-socials">
-            <a href="#" aria-label="Twitter">t</a>
-            <a href="#" aria-label="Facebook">f</a>
-            <a href="#" aria-label="LinkedIn">in</a>
+            <a href={siteConfig.contact.instagram} aria-label="Instagram" target="_blank" rel="noreferrer">ig</a>
+            <a href={siteConfig.contact.tiktok} aria-label="TikTok" target="_blank" rel="noreferrer">tt</a>
+            <a href={siteConfig.contact.whatsappHref} aria-label="WhatsApp" target="_blank" rel="noreferrer">wa</a>
           </div>
         </div>
       </section>

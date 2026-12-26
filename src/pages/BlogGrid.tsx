@@ -44,7 +44,7 @@ export function BlogGrid() {
             <h2>
               <Link to={`/${post.slug}`}>{post.title}</Link>
             </h2>
-            <p>{siteConfig.blogExcerpt}</p>
+            <p>{post.excerpt ?? siteConfig.blogExcerpt}</p>
             <Link className="btn-solid" to={`/${post.slug}`}>
               Read More
             </Link>
