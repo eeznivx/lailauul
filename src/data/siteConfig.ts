@@ -32,7 +32,7 @@ export const siteConfig = {
   },
   stats: [
     { value: 6, label: 'Tahun Pengalaman' },
-    { value: 18.1, decimals: 1, suffix: ' rb', label: 'Followers Instagram' },
+    { value: 20, decimals: 1, suffix: ' rb', label: 'Followers Instagram' },
     { value: 19.5, decimals: 1, suffix: ' rb', label: 'Followers TikTok' },
     { value: 29, label: 'Brand Collaboration' },
   ],
