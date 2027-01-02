@@ -9,7 +9,7 @@ export const siteConfig = {
     accent: ['Host Live', 'Stream'],
     rest: '& Beauty Content Creator',
   },
-  bio: "Hi, I'm Aulia Laela (@lailauul), host live stream dan beauty content creator. Saya membantu brand menjelaskan produk secara komunikatif di TikTok, Shopee, dan Lazada, sekaligus membuat konten makeup tutorial, honest review, dan self-care yang dekat dengan audiens.",
+  bio: "Hi, I'm Aulia Laela (@lailauul), host live stream dan beauty content creator. Saat ini saya freelance host live streaming untuk Slavina Indonesia di Rans Entertainment, 2–4 jam per hari, sekaligus membuat konten makeup tutorial dan beauty tips yang dekat dengan audiens.",
   portrait: '/assets/images/portrait.webp',
   portraitAlt: 'Aulia Laela, host live stream dan beauty content creator',
   serviceImage: '/assets/images/service-content.webp',
@@ -20,8 +20,8 @@ export const siteConfig = {
     after: '—dari live streaming hingga konten beauty yang terasa personal.',
   },
   aboutColumns: [
-    'Saya host live stream dan beauty content creator yang percaya diri di depan kamera. Sejak 2020 saya terbiasa berinteraksi dengan penonton secara langsung, menjaga ritme live, dan membantu brand mencapai target penjualan melalui penjelasan produk yang jelas.',
-    'Di Instagram @lailauul dan TikTok @lailauull, saya membuat makeup tutorial, beauty tips, honest review, storytelling, dan konten self-care. Pengalaman sebagai host, koordinator live, dan MC event membuat saya nyaman bekerja dengan brief brand maupun audiens yang beragam.',
+    'Saya host live stream dan beauty content creator yang efisien dan percaya diri di depan kamera. Sejak 2020 saya terbiasa berinteraksi dengan penonton secara langsung, menjelaskan produk secara komunikatif, dan membantu brand mencapai target penjualan.',
+    'Sejak Agustus 2026 saya freelance host live streaming untuk Slavina Indonesia di Rans Entertainment, 2–4 jam per hari. Di Instagram @lailauul dan TikTok @lailauull, saya membuat makeup tutorial dan tips makeup. Pengalaman sebagai host, koordinator live, dan MC event membuat saya nyaman bekerja dengan brief brand maupun audiens yang beragam.',
   ],
   worksHeading: {
     before: 'Portofolio ',
@@ -45,7 +45,7 @@ export const siteConfig = {
     {
       title: 'Live Streaming Host',
       description:
-        'Host live di TikTok, Shopee, dan Lazada dengan penjelasan produk yang komunikatif serta fokus pada interaksi dan konversi.',
+        'Host live di TikTok, Shopee, dan Lazada dengan penjelasan produk yang komunikatif. Saat ini juga freelance host live streaming 2–4 jam per hari untuk Slavina Indonesia.',
     },
     {
       title: 'Live Streaming Coordinator',
@@ -86,12 +86,17 @@ export const siteConfig = {
   ],
   experiences: [
     {
+      period: 'Agu 2026 – Sekarang',
+      title: 'Freelance Host Live Stream',
+      place: 'Rans Entertainment · Slavina Indonesia',
+    },
+    {
       period: 'Nov 2024 – Jan 2026',
       title: 'Host Live Stream',
       place: 'SKINTIFIC',
     },
     {
-      period: 'Feb 2024 – Okt 2025',
+      period: 'Feb 2024 – Okt 2024',
       title: 'Coordinator Live Streaming',
       place: 'HANASUI',
     },
@@ -124,6 +129,12 @@ export const siteConfig = {
     },
   ],
   highlights: [
+    {
+      name: 'Slavina Indonesia',
+      role: 'Freelance Host Live Stream',
+      image: '/assets/images/portrait.webp',
+      text: 'Sejak Agustus 2026, freelance host live streaming di Rans Entertainment untuk Slavina Indonesia, 2–4 jam per hari, dengan promosi produk yang menarik.',
+    },
     {
       name: 'Hanasui Official',
       role: 'Live TikTok & Shopee',
@@ -449,13 +460,13 @@ export const siteConfig = {
         'Sebagai host live stream, Aulia terbiasa menjelaskan produk secara langsung, menjawab pertanyaan penonton, dan menjaga energi sesi agar tetap nyaman diikuti. Rate card menampilkan cuplikan live TikTok Hanasui Official dan live Shopee Guardian Official Shop.',
         'Di live Hanasui, ia menampilkan shade lip glaze, harga promo, dan detail produk seperti free tote bag atau diskon. Interaksi chat menjadi bagian penting dari closing, bukan sekadar latar.',
         'Di live Guardian, Aulia tampil dengan katalog produk dan menjawab permintaan penonton untuk memperkenalkan item tertentu. Format ini menuntut ketelitian nama produk, harga, dan manfaat secara bersamaan.',
-        'Pengalaman host di Hanasui, SKINTIFIC, dan Livou, ditambah peran koordinator live di Hanasui, membuat Aulia memahami baik sisi depan kamera maupun ritme operasional sebuah sesi live.',
+        'Pengalaman host di Hanasui, SKINTIFIC, Livou, dan Slavina Indonesia, ditambah peran koordinator live di Hanasui, membuat Aulia memahami baik sisi depan kamera maupun ritme operasional sebuah sesi live.',
       ],
       quote: 'Live yang baik menjelaskan produk dengan jelas, lalu menutupnya dengan interaksi yang hangat.',
       gallery: ['/assets/images/live-hanasui-tiktok-2.webp', '/assets/images/live-guardian-shopee.webp'],
       sectionTitle: 'Dari host menjadi koordinator live',
       sectionBody: [
-        'Pada Februari 2024–Oktober 2025, Aulia menjadi Coordinator Live Streaming Hanasui. Ia mendata dan menganalisis sales host, menyusun jadwal, memberi training materi produk, serta mengoperasikan OBS, lighting, dan kamera.',
+        'Pada Februari 2024–Oktober 2024, Aulia menjadi Coordinator Live Streaming Hanasui. Ia mendata dan menganalisis sales host, menyusun jadwal, memberi training materi produk, serta mengoperasikan OBS, lighting, dan kamera.',
         'Latar itu membuatnya paham target brand sekaligus kebutuhan host di depan kamera—kombinasi yang berguna untuk sesi live yang rapi dan terukur.',
       ],
     },
