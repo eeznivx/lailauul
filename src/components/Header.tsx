@@ -6,6 +6,7 @@ import { FitTitle } from './FitTitle'
 function pageTitle(pathname: string) {
   if (pathname === '/') return { title: siteConfig.name, badge: siteConfig.role }
   if (pathname.startsWith('/about-me')) return { title: 'About Me', badge: siteConfig.pageBadge }
+  if (pathname.startsWith('/cv')) return { title: 'Lihat CV', badge: siteConfig.pageBadge }
   if (pathname.startsWith('/what-i-do')) return { title: 'What I Do', badge: siteConfig.pageBadge }
   if (pathname.startsWith('/works/') || pathname.startsWith('/rt-portfolios/')) {
     const slug = pathname.split('/')[2]
@@ -53,6 +54,7 @@ export function Header() {
     else if (work && (pathname.startsWith('/rt-portfolios/') || pathname.startsWith('/works/'))) {
       document.title = `${work.title} – ${siteConfig.name}`
     } else if (pathname.startsWith('/about-me')) document.title = `About Me – ${siteConfig.name}`
+    else if (pathname.startsWith('/cv')) document.title = `CV – ${siteConfig.name}`
     else if (pathname.startsWith('/what-i-do')) document.title = `What I Do – ${siteConfig.name}`
     else if (pathname.startsWith('/my-works') || pathname.startsWith('/works')) document.title = `Works – ${siteConfig.name}`
     else if (pathname.startsWith('/my-blog')) document.title = `My Blog – ${siteConfig.name}`

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 
 export function ScrollTop() {
   const [show, setShow] = useState(false)
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 240)
@@ -9,6 +11,8 @@ export function ScrollTop() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  if (pathname.startsWith('/cv')) return null
 
   return (
     <button

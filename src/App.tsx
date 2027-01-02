@@ -6,6 +6,7 @@ import { About } from './pages/About'
 import { BlogGrid } from './pages/BlogGrid'
 import { BlogList } from './pages/BlogList'
 import { BlogPost } from './pages/BlogPost'
+import { Cv } from './pages/Cv'
 import { HireMe } from './pages/HireMe'
 import { NotFound } from './pages/NotFound'
 import { Home } from './pages/Home'
@@ -21,6 +22,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about-me" element={<About />} />
+          <Route path="/cv" element={<Cv />} />
           <Route path="/what-i-do" element={<WhatIDo />} />
           <Route path="/works" element={<Navigate to="/my-works" replace />} />
           <Route path="/my-works" element={<Works />} />

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Reveal } from '../components/Reveal'
 import { Stats } from '../components/Stats'
 import { siteConfig } from '../data/siteConfig'
@@ -115,6 +116,14 @@ export function About() {
             <p>{siteConfig.aboutColumns[0]}</p>
             <p>{siteConfig.aboutColumns[1]}</p>
           </Reveal>
+          <div className="about-actions">
+            <Link className="btn-outline" to="/cv">
+              Lihat CV
+            </Link>
+            <a className="btn-outline" href={siteConfig.cv.pdf} download={siteConfig.cv.downloadName}>
+              Unduh CV
+            </a>
+          </div>
         </div>
       </section>
 

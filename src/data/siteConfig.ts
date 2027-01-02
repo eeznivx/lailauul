@@ -10,6 +10,13 @@ export const siteConfig = {
     rest: '& Beauty Content Creator',
   },
   bio: "Hi, I'm Aulia Laela (@lailauul), host live stream dan beauty content creator. Saat ini saya freelance host live streaming untuk Slavina Indonesia di Rans Entertainment, 2–4 jam per hari, sekaligus membuat konten makeup tutorial dan beauty tips yang dekat dengan audiens.",
+  cv: {
+    path: '/cv',
+    pdf: '/assets/aulia-laela-cv.pdf',
+    image: '/assets/images/cv-page-1.webp',
+    downloadName: 'Aulia-Laela-CV.pdf',
+    alt: 'CV Aulia Laela, host live stream dan beauty content creator',
+  },
   portrait: '/assets/images/portrait.webp',
   portraitAlt: 'Aulia Laela, host live stream dan beauty content creator',
   serviceImage: '/assets/images/service-content.webp',
@@ -638,6 +645,7 @@ export const siteConfig = {
   nav: [
     { label: 'Home', to: '/' },
     { label: 'About Me', to: '/about-me' },
+    { label: 'Lihat CV', to: '/cv' },
     { label: 'What I Do', to: '/what-i-do' },
     { label: 'Works', to: '/my-works' },
     {

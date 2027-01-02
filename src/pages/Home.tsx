@@ -26,9 +26,14 @@ export function Home() {
               {siteConfig.locationLine.rest}
             </h2>
             <p className="hero-bio">{siteConfig.bio}</p>
-            <Link className="btn-outline" to="/about-me">
-              About Me
-            </Link>
+            <div className="hero-actions">
+              <Link className="btn-outline" to="/about-me">
+                About Me
+              </Link>
+              <Link className="btn-outline" to="/cv">
+                Lihat CV
+              </Link>
+            </div>
           </Reveal>
           <Reveal className="hero-photo">
             <img src={siteConfig.portrait} alt={siteConfig.portraitAlt} />
